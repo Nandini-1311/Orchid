@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kanban Board
 
 A polished single-page Kanban board built with Next.js, React, TypeScript, and Tailwind CSS. The project focuses on a clean glassmorphism UI, responsive layout, smooth motion, and practical task-management interactions such as create, edit, search, move, delete, and timed undo.
@@ -245,3 +246,7 @@ npm run lint
 ## Summary
 
 This project is a custom-styled Kanban board built with modern React and Next.js tooling. It combines a polished interface with useful workflow features, including card creation, editing, movement, search, deletion, and a 15-second undo safety net. The current visual direction uses a victory-inspired green and blue palette with a controlled orchid-purple accent to keep the interface distinct.
+=======
+# Orchid
+A front end Kanban board made in Next.js to track your work progress in card format with pending in progress and completed status. it lets you update it as well. Glass morphism has been used to make it seem more attractive and color pallete has been kept muted
+>>>>>>> 01dcea89c9d8dea7978ef61c861923ca44a3c098
