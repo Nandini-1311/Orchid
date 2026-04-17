@@ -1,26 +1,394 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f1a17;
+  --foreground: #f3fbf8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Segoe UI", "Trebuchet MS", "Helvetica Neue", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", "Trebuchet MS", "Helvetica Neue", sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(58, 184, 120, 0.24), transparent 30%),
+    radial-gradient(circle at top right, rgba(71, 141, 255, 0.2), transparent 28%),
+    radial-gradient(circle at bottom center, rgba(168, 120, 255, 0.1), transparent 34%),
+    linear-gradient(135deg, #0f1a17 0%, #173028 42%, #10263c 100%);
+  background-size: 140% 140%;
+  animation: gradientShift 18s ease-in-out infinite;
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    opacity 220ms ease;
+}
+
+::selection {
+  background: rgba(112, 210, 182, 0.32);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.glass-panel {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(222, 255, 245, 0.12), rgba(212, 233, 255, 0.06));
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 80px rgba(4, 18, 20, 0.34);
+  border-radius: 32px;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 28%);
+  pointer-events: none;
+}
+
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 35%,
+    rgba(160, 255, 221, 0.12) 50%,
+    rgba(126, 196, 255, 0.08) 65%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.glass-panel:hover::after {
+  opacity: 1;
+  animation: panelSweep 2.6s linear infinite;
+}
+
+.aurora-mesh {
+  position: absolute;
+  inset: -10% -5%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(74, 222, 128, 0.14), transparent 22%),
+    radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.14), transparent 24%),
+    radial-gradient(circle at 54% 72%, rgba(168, 120, 255, 0.1), transparent 20%);
+  filter: blur(18px);
+  opacity: 0.95;
+  animation: meshFloat 20s ease-in-out infinite alternate;
+}
+
+.hero-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-130%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.34), transparent 70%);
+  animation: badgeFlash 4.4s ease-in-out infinite;
+}
+
+.hero-title {
+  background: linear-gradient(90deg, #f7fffb 0%, #b0ffe5 30%, #d8f0ff 62%, #e6d3ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 6s linear infinite;
+}
+
+.stats-card {
+  animation: statFloat 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.stats-card:nth-child(2) {
+  animation-delay: -1.6s;
+}
+
+.stats-card:nth-child(3) {
+  animation-delay: -3.2s;
+}
+
+.column-shell {
+  transform-style: preserve-3d;
+  transition:
+    transform 320ms ease,
+    box-shadow 320ms ease,
+    border-color 320ms ease;
+}
+
+.column-shell:hover {
+  transform: translateY(-8px) rotateX(4deg);
+  box-shadow: 0 34px 85px rgba(6, 28, 33, 0.42);
+  border-color: rgba(173, 247, 223, 0.22);
+}
+
+.card-pop {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: cardEntrance 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-pop::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(125, 255, 209, 0.2), transparent 35%, rgba(122, 188, 255, 0.16), transparent 75%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.card-pop:hover::before {
+  opacity: 1;
+}
+
+.card-pop:hover {
+  transform: translateY(-10px) rotateX(6deg) rotateY(-4deg) scale(1.01);
+  box-shadow: 0 30px 85px rgba(6, 24, 28, 0.42);
+}
+
+.action-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.34), transparent 68%);
+  opacity: 0;
+}
+
+.action-glow:hover::after {
+  opacity: 1;
+  animation: actionFlash 900ms ease;
+}
+
+.status-pill {
+  animation: pulseGlow 4.8s ease-in-out infinite;
+}
+
+.orchid-ambient {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(20px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: drift 12s ease-in-out infinite;
+}
+
+.orchid-ambient-one {
+  top: 80px;
+  left: -40px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(82, 214, 148, 0.42), transparent 68%);
+}
+
+.orchid-ambient-two {
+  right: 0;
+  bottom: 60px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(96, 157, 255, 0.26), transparent 70%);
+  animation-delay: -3s;
+}
+
+.animate-rise {
+  animation: rise 700ms ease-out both;
+}
+
+.animate-rise-delayed {
+  animation: rise 820ms ease-out both;
+  animation-delay: 90ms;
+}
+
+.loading-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  animation: sheen 1.6s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -20px, 0) scale(1.06);
+  }
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes meshFloat {
+  0% {
+    transform: translate3d(-1%, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(-2%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes panelSweep {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes badgeFlash {
+  0%,
+  100% {
+    transform: translateX(-130%);
+  }
+
+  55%,
+  65% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes textShimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes statFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-7px) scale(1.015);
+  }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes actionFlash {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(168, 120, 255, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(168, 120, 255, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
